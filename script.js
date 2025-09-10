@@ -1,12 +1,12 @@
-const hamburgerBtn = document.querySelector("#hamburger");
-const nav = document.querySelector("nav");
+const nav = document.querySelector(".nav-button");
+const navList = document.querySelector(".nav__list");
 const formMessage = document.querySelector(".form__message");
 
-hamburgerBtn.addEventListener("click", () => {
-  nav.classList.toggle("active");
+nav.addEventListener("click", () => {
+  navList.classList.toggle("active");
 });
 
-document.querySelector("form").addEventListener("submit", function (e) {
+document.querySelector(".contact__form").addEventListener("submit", function (e) {
   e.preventDefault();
 
   // Cria o alerta personalizado

@@ -1,0 +1,16 @@
+// estilos reutilizáveis
+
+@use 'sass:math';
+@use 'variaveis';
+
+@mixin padding-block {
+    padding-block: calc(variaveis.$espacamento * 2);
+}
+
+@mixin display-flex-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

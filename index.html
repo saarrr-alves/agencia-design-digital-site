@@ -6,7 +6,7 @@
   <title>Agência Criativa Web</title>
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
 <body>
@@ -14,7 +14,10 @@
   <header class="header">
     <h1 class="header__logo">Agência Criativa Web</h1>
     <nav class="nav">
-      <i class="bi bi-list" id="hamburger"></i>
+      <button class="button nav-button" id="hamburger">
+        <i class="bi bi-list nav-button__hamburger"></i>
+      </button>
+      
       <ul class="nav__list">
         <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
         <li class="nav__item"><a href="#sobre-nos" class="nav__link">Sobre Nós</a></li>
@@ -26,21 +29,21 @@
   </header>
 
   <!-- Home -->
-  <section class="home" id="home">
+  <section class="section home" id="home">
     <h2 class="home__title">Bem-vindo à Agência Criativa Web</h2>
     <h3 class="home__subtitle">Transformamos suas ideias em realidade digital.</h3>
     <p class="home__text">Na Agência Criativa, unimos design, tecnologia e estratégia para criar experiências digitais que geram resultados.</p>
   </section>
 
   <!-- Sobre Nós -->
-  <section class="about" id="sobre-nos">
-    <h2 class="section__title">Sobre Nós</h2>
+  <section class="section about" id="sobre-nos">
+    <h2 class="about__title">Sobre Nós</h2>
     <p class="about__text">Somos uma equipe de profissionais apaixonados por design e tecnologia, dedicados a criar soluções digitais inovadoras. Nossa missão é ir além do básico, criando soluções digitais inovadoras que refletem a identidade de cada cliente.</p>
   </section>
 
   <!-- Serviços -->
-  <section class="services" id="servicos">
-    <h2 class="section__title">Nossos Serviços</h2>
+  <section class="section services" id="servicos">
+    <h2 class="services__title">Nossos Serviços</h2>
     <div class="services__grid">
       <div class="service">
         <h3 class="service__title">Design Gráfico</h3>
@@ -62,8 +65,8 @@
   </section>
 
   <!-- Depoimentos -->
-  <section class="testimonials" id="depoimentos">
-    <h2 class="section__title">Depoimentos</h2>
+  <section class="section testimonials" id="depoimentos">
+    <h2 class="testimonials__title">Depoimentos</h2>
     <div class="testimonials__list">
       <div class="testimonial">
         <p class="testimonial__text">"A Agência Criativa Web transformou nosso site e aumentou nossa presença online!"</p>
@@ -81,20 +84,20 @@
   </section>
 
   <!-- Contato -->
-  <section class="contact" id="contato">
-    <h2 class="section__title">Contato</h2>
+  <section class="section contact" id="contato">
+    <h2 class="contact__title">Contato</h2>
     <div class="contact__content">
       <div class="contact__info">
         <h3 class="contact__subtitle">Informações de Contato</h3>
-        <p>
+        <p class="contact__text">
           <i class="bi bi-envelope-fill"></i>
           <strong>Email:</strong> emailaqui@agenciacriativa.com.br
         </p>
-        <p>
+        <p class="contact__text">
           <i class="bi bi-telephone-fill"></i>
           <strong>Telefone:</strong> (11) 99999-9999
         </p>
-        <p>
+        <p class="contact__text">
           <i class="bi bi-geo-alt-fill"></i>
           <strong>Endereço:</strong> Rua Exemplo, 123, Cidade, Estado
         </p>
@@ -102,20 +105,20 @@
 
       <form id="contact-form" class="contact__form">
         <h3 class="contact__subtitle">Envie uma Mensagem</h3>
-        <div class="form__group">
-          <label for="nome">Nome:</label>
-          <input type="text" id="nome" name="nome" required>
+        <div class="form-group">
+          <label class="form-group__label" for="nome">Nome:</label>
+          <input class="form-group__input" type="text" id="nome" name="nome" required>
         </div>
-        <div class="form__group">
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" required>
+        <div class="form-group">
+          <label class="form-group__label" for="email">Email:</label>
+          <input class="form-group__input" type="email" id="email" name="email" required>
         </div>
-        <div class="form__group">
-          <label for="mensagem">Mensagem:</label>
-          <textarea id="mensagem" name="mensagem" required></textarea>
+        <div class="form-group">
+          <label class="form-group__label" for="mensagem">Mensagem:</label>
+          <textarea class="form-group__textarea" id="mensagem" name="mensagem" required></textarea>
         </div>
-        <button type="submit" class="btn btn--submit">Enviar</button>
-        <div id="form-message" class="form__message"></div>
+        <button type="submit" class="button button--submit">Enviar</button>
+        <div id="form-message" class="form-group__message"></div>
       </form>
     </div>
   </section>

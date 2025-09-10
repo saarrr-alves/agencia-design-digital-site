@@ -1,0 +1,22 @@
+// estilos base como body, tipografia, reset
+
+@use 'variaveis';
+
+/* =============================
+   RESET E ESTILOS GERAIS
+============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: variaveis.$fontes;
+  scroll-behavior: smooth;
+}

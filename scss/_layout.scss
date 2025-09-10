@@ -1,0 +1,338 @@
+// estrutura geral página
+@use 'sass:math';
+@use 'variaveis';
+@use 'mixins';
+
+/* =============================
+   HOME
+============================= */
+.home {
+    @include mixins.display-flex-column;
+    padding-block: 45vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #d4dde8;
+
+    &__title {
+        font-size: variaveis.$tamanho-base * 4;
+        padding-bottom: variaveis.$espacamento;
+    }
+
+    &__subtitle {
+        font-size: variaveis.$tamanho-base * 2.5;
+        margin-bottom: variaveis.$espacamento;
+    }
+
+    &__text {
+        max-width: 600px;
+    }
+}
+
+/* =============================
+   SOBRE NÓS
+============================= */
+.about {
+    &__title {
+        font-size: variaveis.$tamanho-base * 2;
+        padding-bottom: variaveis.$espacamento;
+    }
+
+    &__text {
+        max-width: 800px;
+        font-size: variaveis.$tamanho-base;
+        line-height: 1.6;
+    }
+}
+
+/* =============================
+   SERVIÇOS
+============================= */
+.services {
+    gap: variaveis.$espacamento;
+    background-color: variaveis.$cor-secundaria;
+    padding: variaveis.$espacamento * 2 0;
+    margin-inline: variaveis.$espacamento;
+
+    &__title {
+        font-size: variaveis.$tamanho-base * 2;
+        padding-bottom: variaveis.$espacamento;
+        text-align: center;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: variaveis.$espacamento;
+        width: 90%;
+    }
+}
+
+.service {
+    background-color: variaveis.$cor-primaria;
+    padding: variaveis.$espacamento;
+    border-radius: variaveis.$radius;
+    box-shadow: variaveis.$shadows;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &__title {
+        font-size: variaveis.$tamanho-base * 1.5;
+        margin-bottom: calc(variaveis.$espacamento / 2);
+        color: variaveis.$color-title;
+    }
+
+    &:hover {
+        transform: translateY(-0.5rem);
+        box-shadow: variaveis.$shadows;
+    }
+
+    &__text {
+        font-size: variaveis.$tamanho-base;
+        color: variaveis.$color-text;
+    }
+}
+
+/* =============================
+   DEPOIMENTOS
+============================= */
+.testimonials {
+    align-items: center;
+    gap: variaveis.$espacamento;
+    width: 90%;
+
+    &__title {
+        text-align: center;
+        margin-bottom: variaveis.$espacamento;
+        font-size: variaveis.$tamanho-base * 2;
+        padding-bottom: variaveis.$espacamento;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: variaveis.$espacamento;
+    }
+}
+
+.testimonial {
+    flex: 1 1 30%;
+    max-width: 40%;
+    padding: variaveis.$espacamento * 2;
+    background-color: variaveis.$cor-secundaria;
+    border-radius: variaveis.$radius;
+    box-shadow: inset 0 2px 4px variaveis.$shadows;
+    font-size: variaveis.$tamanho-base * 1.2;
+
+    &__text {
+        margin-bottom: variaveis.$espacamento;
+    }
+
+    &__author {
+        font-size: variaveis.$tamanho-base;
+        font-weight: bold;
+        color: variaveis.$color-text;
+    }
+}
+
+/* =============================
+   CONTATO
+============================= */
+.contact {
+    width: 100%;
+    background-color: variaveis.$cor-secundaria;
+
+    &__title {
+        text-align: center;
+        margin-bottom: variaveis.$espacamento;
+        font-size: variaveis.$tamanho-base * 2;
+        padding-bottom: variaveis.$espacamento;
+    }
+
+    &__content {
+        width: 90%;
+        margin: 0 auto;
+        gap: variaveis.$espacamento;
+        @include mixins.display-flex-column;
+    }
+
+    &__info,
+    &__form {
+        width: 100%;
+        background-color: variaveis.$cor-primaria;
+        padding: variaveis.$espacamento * 2;
+        border-radius: variaveis.$radius;
+        box-shadow: 0 4px 8px variaveis.$shadows;
+    }
+
+    &__subtitle {
+        font-size: variaveis.$tamanho-base * 1.5;
+        margin-bottom: 1.5rem;
+        color: variaveis.$color-text;
+    }
+
+    &__info {
+        @include mixins.display-flex-column;
+    }
+
+    &__text {
+        margin-bottom: calc(variaveis.$espacamento / 2);
+        font-size: variaveis.$tamanho-base;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: variaveis.$espacamento;
+    }
+}
+
+.form-group {
+    margin-bottom: variaveis.$espacamento;
+
+    &__label {
+        display: block;
+        margin-bottom: variaveis.$espacamento / 4;
+        font-weight: 500;
+    }
+
+    &__input,
+    &__textarea {
+        width: 100%;
+        padding: variaveis.$espacamento / 2;
+        border: 1px solid variaveis.$cor-secundaria;
+        border-radius: variaveis.$radius / 4;
+    }
+
+    &__input:focus,
+    &__textarea:focus {
+        outline: none;
+        border-color: #4f46e5;
+    }
+
+    &__message {
+        margin-top: variaveis.$espacamento / 2;
+        font-size: variaveis.$tamanho-base;
+        color: green;
+        font-weight: bold;
+    }
+}
+
+/* =============================
+   FOOTER
+============================= */
+.footer {
+    width: 100%;
+    background-color: variaveis.$cor-primaria;
+    box-shadow: variaveis.$shadows;
+    text-align: center;
+    margin-top: auto;
+    padding-block: variaveis.$espacamento * 2;
+
+    &__text {
+        font-size: variaveis.$tamanho-base / 1.1;
+        color: variaveis.$color-text;
+        font-weight: bold;
+    }
+}
+
+/* =============================
+   MEDIA QUERIES
+============================= */
+
+@media (max-width: 1023px) {
+    .nav{
+        &-button__hamburger {
+            display: block;
+            font-size: variaveis.$tamanho-base * 2;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        &__list {
+            display: none;
+        }
+
+        &__list.active {
+            display: block;
+            @include mixins.display-flex-column;
+            position: absolute;
+            right: 0;
+            background-color: variaveis.$cor-primaria;
+            width:100%;
+            box-shadow: variaveis.$shadows;
+            padding: variaveis.$espacamento;
+        }
+
+         &__item {
+            margin: variaveis.$espacamento / 8 0;
+            text-align: center;
+        }
+
+        &__link {
+            font-size: variaveis.$tamanho-base;
+            display: block;
+            padding: 0.5rem 0;
+        }
+    }
+    
+}
+
+@media (max-width: 767px) {
+    .header {
+        &__logo {
+            font-size: variaveis.$tamanho-base * 2;
+        }
+    }
+
+    .nav{
+        &-button__hamburger {
+            display: block;
+            font-size: variaveis.$tamanho-base * 2;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        &__list {
+            display: none;
+        }
+
+        &__list.active {
+            display: block;
+            @include mixins.display-flex-column;
+            position: absolute;
+            right: 0;
+            background-color: variaveis.$cor-primaria;
+            width:100%;
+            box-shadow: variaveis.$shadows;
+            padding: variaveis.$espacamento;
+        }
+
+         &__item {
+            margin: variaveis.$espacamento / 10 0;
+            text-align: center;
+        }
+
+        &__link {
+            font-size: variaveis.$tamanho-base * 0.9;
+            display: block;
+            padding: variaveis.$espacamento / 5 0;
+        }
+    }
+    
+
+    .testimonial {
+        flex: 1 1 100%;
+        max-width: 90%;
+        padding: 1rem;
+        background-color: #d4dde8;
+        border-radius: 20px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        font-size: 1.125rem;
+    }
+
+    footer {
+        padding: 10px;
+    }
+}
